@@ -72,7 +72,7 @@ function reducer(state, { type, payload }) {
 
       if (state.currentOperand == null) return state;
 
-      if (state.currentOperand.length == 1) {
+      if (state.currentOperand.length === 1) {
         return {
           ...state,
           currentOperand: null
@@ -96,6 +96,9 @@ function reducer(state, { type, payload }) {
         previousOperand: null,
         currentOperand: evaluate(state)
       };
+
+    default:
+      return state;
   }
 }
 
@@ -118,6 +121,8 @@ function evaluate({ currentOperand, previousOperand, operation }) {
       break;
     case "÷":
       computation = prev / curr;
+      break;
+    default:
       break;
   }
   return computation.toString();
